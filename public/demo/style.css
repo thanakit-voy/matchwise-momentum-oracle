@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Scout-report styling — clean, neutral, paper-like.
+   ========================================================================== */
+
+:root {
+  --paper: #fbf9f4;
+  --ink: #1f2933;
+  --ink-soft: #52606d;
+  --rule: #d8d3c5;
+  --accent: #1f4e79;       /* navy "scout" accent */
+  --accent-soft: #e6eef5;
+  --warn: #b45309;
+  --error: #b91c1c;
+  --good: #166534;
+  --shadow: 0 1px 0 rgba(0,0,0,0.04), 0 8px 24px rgba(31,41,51,0.06);
+  --radius: 6px;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: #efece4;
+  color: var(--ink);
+  line-height: 1.5;
+  padding: 32px 16px;
+}
+
+.report {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 48px;
+}
+
+.report__header { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 24px; }
+.report__eyebrow {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.report__title {
+  font-family: var(--serif);
+  font-size: 32px;
+  margin: 4px 0 4px;
+}
+.report__sub { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+.section-title {
+  font-family: var(--serif);
+  font-size: 18px;
+  margin: 0 0 16px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Screens ------------------------------------------------------------------ */
+.screen { animation: fade 200ms ease-out; }
+.hidden { display: none !important; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; } }
+
+/* Mode cards --------------------------------------------------------------- */
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: border-color 120ms, transform 120ms;
+}
+.mode-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.mode-card__tag {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-soft);
+}
+.mode-card__name { font-family: var(--serif); font-size: 18px; margin: 4px 0 6px; }
+.mode-card__desc { font-size: 13px; color: var(--ink-soft); }
+
+/* Form --------------------------------------------------------------------- */
+.form { display: grid; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+.field input, .field select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+}
+.field input:focus, .field select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.field .error {
+  min-height: 14px;
+  color: var(--error);
+  font-size: 12px;
+}
+.field.has-error input, .field.has-error select { border-color: var(--error); }
+
+/* Buttons & actions -------------------------------------------------------- */
+.actions {
+  display: flex; justify-content: space-between; gap: 8px; margin-top: 8px;
+}
+.btn {
+  font: inherit;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms;
+}
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--primary:hover { background: #163a5c; }
+.btn--ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn--ghost:hover { border-color: var(--ink); }
+
+/* Result ------------------------------------------------------------------- */
+.result-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.result-card__mode {
+  margin: 0; font-family: var(--mono);
+  font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-soft);
+}
+.result-card__winner {
+  font-family: var(--serif);
+  font-size: 26px; margin: 4px 0 6px; color: var(--accent);
+}
+.result-card__confidence {
+  margin: 0 0 12px; font-size: 13px; color: var(--ink-soft);
+}
+.reasons { margin: 0; padding-left: 20px; }
+.reasons li { margin-bottom: 6px; font-size: 14px; }
+
+/* Footer ------------------------------------------------------------------- */
+.report__footer {
+  margin-top: 32px; padding-top: 12px;
+  border-top: 1px dashed var(--rule);
+  font-size: 12px; color: var(--ink-soft); text-align: center;
+}
+
+/* Toast -------------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  top: 16px; left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: var(--warn);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms, transform 200ms;
+  z-index: 100;
+  max-width: 90%;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 540px) {
+  .report { padding: 24px 20px; }
+  .report__title { font-size: 26px; }
+}
