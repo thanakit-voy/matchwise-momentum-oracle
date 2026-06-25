@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Cup Prediction — Scout Report Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Toast container for warnings -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main class="report">
+    <header class="report__header">
+      <p class="report__eyebrow">Scout Report</p>
+      <h1 class="report__title">World Cup Prediction</h1>
+      <p class="report__sub">Team A vs Team B — pick a prediction method below.</p>
+    </header>
+
+    <!-- ============================================================
+         SCREEN 1 — Mode selection
+         ============================================================ -->
+    <section id="screen-mode" class="screen">
+      <h2 class="section-title">1. Choose a prediction mode</h2>
+      <div class="mode-grid">
+        <button class="mode-card" data-mode="rule">
+          <span class="mode-card__tag">Mode 1</span>
+          <span class="mode-card__name">Rule-Based</span>
+          <span class="mode-card__desc">Simple thresholds applied to Team A.</span>
+        </button>
+        <button class="mode-card" data-mode="weighted">
+          <span class="mode-card__tag">Mode 2</span>
+          <span class="mode-card__name">Simple Model</span>
+          <span class="mode-card__desc">Weighted score with confidence band.</span>
+        </button>
+        <button class="mode-card" data-mode="llm">
+          <span class="mode-card__tag">Mode 3</span>
+          <span class="mode-card__name">LLM Explainer</span>
+          <span class="mode-card__desc">Mock language-model narrative.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 2 — Inputs
+         ============================================================ -->
+    <section id="screen-input" class="screen hidden">
+      <h2 class="section-title">2. Match inputs <span id="mode-label" class="pill"></span></h2>
+
+      <form id="input-form" class="form" novalidate>
+        <div class="field">
+          <label for="form">Recent form (0–5)</label>
+          <input type="number" id="form" name="form" min="0" max="5" step="1" value="3" />
+          <small class="error" data-error-for="form"></small>
+        </div>
+
+        <div class="field">
+          <label for="home">Home advantage</label>
+          <select id="home" name="home">
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+          </select>
+          <small class="error" data-error-for="home"></small>
+        </div>
+
+        <div class="field">
+          <label for="injuries">Injuries count (0–5)</label>
+          <input type="number" id="injuries" name="injuries" min="0" max="5" step="1" value="1" />
+          <small class="error" data-error-for="injuries"></small>
+        </div>
+
+        <div class="field">
+          <label for="attack">Attack strength (0–10)</label>
+          <input type="number" id="attack" name="attack" min="0" max="10" step="1" value="6" />
+          <small class="error" data-error-for="attack"></small>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn--ghost" id="back-to-mode">← Back</button>
+          <button type="submit" class="btn btn--primary">Predict</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 3 — Result
+         ============================================================ -->
+    <section id="screen-result" class="screen hidden">
+      <h2 class="section-title">3. Scout verdict</h2>
+      <article class="result-card">
+        <p class="result-card__mode" id="result-mode"></p>
+        <h3 class="result-card__winner" id="result-winner"></h3>
+        <p class="result-card__confidence" id="result-confidence"></p>
+        <ul class="reasons" id="result-reasons"></ul>
+      </article>
+      <div class="actions">
+        <button type="button" class="btn btn--primary" id="try-another">Try another mode</button>
+      </div>
+    </section>
+
+    <footer class="report__footer">
+      <p>Workshop demo — for educational purposes only. No data leaves your browser.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
